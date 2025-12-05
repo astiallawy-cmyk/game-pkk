@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kuis Cyber Blue</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Orbitron', sans-serif;
+        background: radial-gradient(circle at top, #0d1b2a, #000);
+        color: #d6eaff;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+        color: #00aaff;
+        text-shadow: 0 0 10px #0088ff;
+    }
+
+    #quizBox {
+        max-width: 750px;
+        margin: auto;
+        padding: 20px;
+        background: rgba(0, 40, 70, 0.55);
+        border: 2px solid #00aaff;
+        border-radius: 15px;
+        box-shadow: 0 0 20px #0077cc;
+        backdrop-filter: blur(6px);
+    }
+
+    .question {
+        font-size: 20px;
+        padding: 15px;
+        color: #aee1ff;
+        text-shadow: 0 0 5px #0066aa;
+    }
+
+    .answers button {
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+        padding: 12px;
+        background: #002b45;
+        border: 2px solid #009de0;
+        border-radius: 8px;
+        color: #aee1ff;
+        cursor: pointer;
+        transition: 0.25s;
+        font-size: 16px;
+    }
+
+    .answers button:hover {
+        background: #004d73;
+        box-shadow: 0 0 10px #00b7ff;
+    }
+
+    .answers button.correct {
+        background: #00cc66;
+        border-color: #00ff99;
+        box-shadow: 0 0 12px #00ff99;
+        color: black;
+    }
+
+    .answers button.wrong {
+        background: #cc0033;
+        border-color: #ff2266;
+        box-shadow: 0 0 12px #ff2266;
+        color: white;
+    }
+
+    .navBtns button {
+        margin: 10px;
+        padding: 12px 22px;
+        background: #003b5c;
+        border: 2px solid #00aaff;
+        color: #d6eaff;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.25s;
+        font-size: 16px;
+    }
+
+    .navBtns button:hover {
+        background: #005b8a;
+        box-shadow: 0 0 10px #00baff;
+    }
+
+    #result {
+        font-size: 26px;
+        color: #00eaff;
+        margin-top: 20px;
+        text-shadow: 0 0 12px #00aaff;
+    }
+
+    img.question-img {
+        width: 180px;
+        margin: 15px 0;
+        border: 2px solid #00aaff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0099dd;
+    }
+</style>
+</head>
+<body>
+
+<h1>KU̳I̳S̳ ̳C̳Y̳B̳E̳R̳ ̳B̳L̳U̳E̳</h1>
+
+<div id="quizBox">
+    <div id="questionNumber"></div>
+    <div id="questionText" class="question"></div>
+    <img id="questionImg" class="question-img" style="display:none;">
+    <div id="answers" class="answers"></div>
+
+    <div class="navBtns">
+        <button onclick="prevQuestion()">Sebelumnya</button>
+        <button onclick="nextQuestion()">Selanjutnya</button>
+        <button onclick="finishQuiz()">Selesai</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+{ q:"Undang-undang NO. 30 tahun 2000 membahas tentang …",
+  a:["Rahasia dagang","Merek","Hak Paten","Paten","Kepabean"], correct:0 },
+
+{ q:"Inti dari strategi pemasaran yang dilakukan oleh perusahaan adalah …",
+  a:["Bauran produksi","Marketing mix","Segementting","Targeting","Positioning"], correct:1 },
+
+{ q:"Langkah-langkah dalam pengembangan produk baru terdiri atas …",
+  a:[
+    "Pencarian gagasan, seleksi produk, produksi massal, desain produk pendahuluan, pengujian.",
+    "Seleksi produk, promosi, produksi massal, desain produk pendahuluan, pencarian gagasan.",
+    "Pencarian gagasan, seleksi produk, desain produk pendahuluan, pengujian, desain akhir.",
+    "Desain akhir, desain produk pendahuluan, promosi, produksi massal, produksi bertahap.",
+    "Produksi bertahap, promosi, produksi massal, desain produk pendahuluan, pencarian gagasan."
+  ],
+  correct:2 },
+
+{ q:"Contoh inovasi penjualan suatu produk dengan pengiriman langsung seperti …",
+  a:[
+    "Penjualan online, pemesanan lewat telepon & TV",
+    "Penjualan online, melalui distributor",
+    "Penjualan melalui TV & sales",
+    "Penjualan distributor besar/kecil",
+    "Penjualan lewat surat kabar"
+  ],
+  correct:0 },
+
+{ q:"Iklan berupa teks link yang menganalisa halaman website disebut …",
+  a:["Iklan daftar lokal","Iklan konten","Iklan direktori online","Iklan kontekstual","Iklan link"], correct:1 },
+
+{ q:"Kesempatan membuka usaha agar mendapat keuntungan disebut …",
+  a:["Peluang untung","Peluang usaha","Kesempatan usaha","Kesempatan bisnis","Keuntungan bisnis"], correct:1 },
+
+{ q:"Proposal usaha harus bersifat …",
+  a:["Asli","Realistis","Duplikatif","Aplikatif","Asli & realistis"], correct:1 },
+
+{ q:"Pendahuluan proposal berisi …",
+  a:["Penjadwalan","Informasi usaha","Kriteria pelanggan","Biodata perusahaan","Latar belakang"], correct:4 },
+
+{ q:"Biaya untuk modal peralatan dan biaya produksi unit adalah biaya …",
+  a:["Pengembangan","Tenaga kerja","Variabel","Produksi","Bahan mentah"], correct:3 },
+
+{ q:"Kesalahan dodol lembek & cepat berjamur terjadi pada proses …",
+  a:["Penimbangan","Pencampuran","Pemasakan adonan","Pengangkatan","Pengemasan"], correct:2 },
+
+{ q:"Simbol publikasi karya milik orang lain adalah …",
+  a:["TM","SM","Registered mark","Registered","Copyright"], correct:4 },
+
+{ q:"Proses produksi terus-menerus dimulai dari …",
+  a:["Bahan mentah → produksi akhir","Bahan mentah → produksi awal","Bahan alam → akhir","Bahan jadi → akhir","Bahan baku → awal"], correct:0 },
+
+{ q:"Penjadwalan waktu produk digunakan/pasarkan disebut …",
+  a:["Backstreet","Backward","Forward","Akward","Intime"], correct:1 },
+
+{ q:"Promosi terbaik untuk memperluas penjualan makanan ringan siswa adalah …",
+  a:["Penjualan langsung","Penjualan online","Door to door","Pesanan","Face to face"], correct:1 },
+
+{ q:"Pengujian membuat prototipe (perkiraan produk akhir) adalah …",
+  a:["Technical testing","Preferensi","Kepuasan","Pasar","Test markets"], correct:0 },
+
+{ q:"Media promosi yang bukan termasuk pamflet adalah …",
+  a:["Booklet","Katalog","Kartu nama","Flyer","Poster"], correct:4 },
+
+{ q:"Menentukan kapan produksi dimulai/berakhir termasuk pengendalian …",
+  a:["Tenaga kerja","Bahan baku","Kualitas","Proses produksi","Biaya"], correct:3 },
+
+{ q:"Menyediakan produk sesuai standar adalah peran …",
+  a:["Pemerintah","Perusahaan","Distributor","Pemasar","Produsen"], correct:1 },
+
+{ q:"Standardisasi urutan operasi adalah …",
+  a:["Perencanaan produk","Pengujian","Rute produksi","Proses rencana","Perencanaan produksi"], correct:2 },
+
+{ q:"Produksi massal efektif karena …",
+  a:["Biaya rendah & produksi banyak","Biaya sedang & produksi sedang","Biaya tinggi","Biaya sedang & produksi tinggi","Biaya rendah & produksi rendah"], correct:0 },
+
+{ q:"Gambar berikut menunjukkan fungsi kemasan sebagai …",
+  img:"fragile.png",
+  a:["Physical production","Barrier Protection","Reducing theft","Convenience","Marketing"], correct:1 },
+
+{ q:"Strategi promosi untuk meningkatkan penjualan cepat adalah …",
+  a:["Iklan","Publisitas","Personal selling","Pemasaran langsung","Promosi penjualan"], correct:4 },
+
+{ q:"Segmentasi berdasarkan usia, gender, ekonomi & pendidikan adalah segmentasi …",
+  a:["Geografi","Psikografi","Demografi","Sosial budaya","Hybrid"], correct:2 },
+
+{ q:"Tulisan ‘Core i7 8th Gen’ menunjukkan …",
+  img:"cpu.png",
+  a:["Versi & teknologi prosesor","Logo perusahaan","Kecepatan CPU","Jenis prosesor","Jumlah core"], correct:0 },
+
+{ q:"Proposal usaha mencakup dua hal utama yaitu …",
+  a:["Fungsi & rencana","Strategi & fungsi","Strategi & sasaran","Sasaran & fungsi","Rencana & fungsi"], correct:2 },
+
+{ q:"Jika menjual banyak jenis produk, aspek yang tidak ada adalah …",
+  a:["Jenis produk","Cara","Tempat","Kombinasi produk","Pemasaran"], correct:2 },
+
+{ q:"Karakteristik prototipe sebagai tester adalah …",
+  a:["Basic model","New prototype","By order","By research","Sustainable"], correct:0 },
+
+{ q:"Menggabungkan dua bagian menjadi produk jadi adalah …",
+  a:["Pemasaran","Produksi","Pengujian","Perencanaan","Perakitan"], correct:1 },
+
+{ q:"Hal yang harus diperhatikan Rini sebelum membuka coffee shop adalah …",
+  a:["Strategi bersaing","Segmen pasar","Teknologi","Platform produk","Evaluasi peluang"], correct:0 },
+
+{ q:"Yang bukan bentuk promosi adalah …",
+  a:["Story telling","Advertensi","Personal selling","Sales promotion","Publicity"], correct:0 },
+
+{ q:"Konsumen yakin produk berkualitas melalui …",
+  a:["Standardisasi","Dasar ilmiah","Non ilmiah","Spesifikasi","Pengujian"], correct:0 },
+
+{ q:"Hal utama untuk menentukan logo adalah …",
+  a:["Mudah diingat","Harus berwarna","Kompleks","Kalimat padat","Sederhana"], correct:0 },
+
+{ q:"Pengujian untuk elemen pemasaran & prediksi penjualan …",
+  a:["Preferensi & kepuasan","Pasar simulasi","Pelayanan","Teknis","Pasar"], correct:0 },
+
+{ q:"Wawancara target pasar untuk memahami perilaku konsumen adalah tahap …",
+  a:["Awal","Monitoring","Survei","Analisis","Pembentukan"], correct:2 },
+
+{ q:"Peluang usaha internet yang menghasilkan uang adalah …",
+  a:["Rating","Adsense/advertising","Tidak profit","Dukungan","Download"], correct:1 },
+
+{ q:"Hasil produksi yang memiliki sifat fisik & kimia disebut …",
+  a:["Jasa","Produksi","Perencanaan produk","Barang","Pangan"], correct:3 },
+
+{ q:"Sumber usaha dari fenomena sekitar yaitu …",
+  a:["Pengalaman","Wawasan","Keahlian","Fenomena sekitar","Permintaan pasar"], correct:3 },
+
+{ q:"Media interaktif internet disebut pemasaran …",
+  a:["Langsung","Tidak langsung","Face to face","Offline","Online"], correct:3 },
+
+{ q:"Alat yang harus digunakan saat membuat permen adalah …",
+  a:["1,2,4,7","1,2,3,7","1,2,5,7","1,3,6,7","2,4,5,7"], correct:4 },
+
+{ q:"Menentukan jalur bahan menjadi barang jadi adalah tahap …",
+  a:["Evaluating","Routing","Scheduling","Dispatching","Follow Up"], correct:1 }
+];
+
+let index = 0;
+let score = 0;
+let answered = Array(40).fill(false);
+
+function loadQuestion() {
+    const q = questions[index];
+    document.getElementById("questionNumber").innerHTML = 
+        `<h2>Soal ${index+1} / ${questions.length}</h2>`;
+    document.getElementById("questionText").innerText = q.q;
+
+    const img = document.getElementById("questionImg");
+    if (q.img) {
+        img.src = q.img;
+        img.style.display = "block";
+    } else {
+        img.style.display = "none";
+    }
+
+    const ansDiv = document.getElementById("answers");
+    ansDiv.innerHTML = "";
+
+    q.a.forEach((choice, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.onclick = () => checkAnswer(btn, i);
+        ansDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(button, i) {
+    if (answered[index]) return;
+    answered[index] = true;
+
+    const q = questions[index];
+    const buttons = document.querySelectorAll(".answers button");
+
+    if (i === q.correct) {
+        button.classList.add("correct");
+        score++;
+    } else {
+        button.classList.add("wrong");
+        buttons[q.correct].classList.add("correct");
+    }
+}
+
+function nextQuestion() {
+    if (index < questions.length - 1) {
+        index++;
+        loadQuestion();
+    }
+}
+
+function prevQuestion() {
+    if (index > 0) {
+        index--;
+        loadQuestion();
+    }
+}
+
+function finishQuiz() {
+    document.getElementById("result").innerHTML =
+        `Nilai kamu: <b>${score} / ${questions.length}</b>`;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
